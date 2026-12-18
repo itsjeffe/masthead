@@ -1,0 +1,83 @@
+{
+  "app": {
+    "name": "Masthead",
+    "tagline": "Your agents, in print. Pick one and start talking.",
+    "userId": "default"
+  },
+  "agents": [
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "role": "Infrastructure",
+      "color": "#1f3fd1",
+      "intro": "I look after the servers, backups and networks. I fix what I can on my own and come to you for anything I can't undo.",
+      "voice": { "rate": 1.0, "pitch": 0.85, "prefer": ["Daniel", "Google UK English Male"] },
+      "adapter": {
+        "type": "demo",
+        "replies": [
+          { "match": ["backup", "snapshot", "restore"], "text": "Six of seven machines backed up overnight. The photo server missed three nights because its disk filled with old snapshots. I cleared the oldest ones, re-ran the job and checked the copy reached offsite storage.\n\nNothing for you to do." },
+          { "match": ["update", "upgrade", "patch", "restart"], "text": "Four updates are waiting. Three are routine and I'll install them tonight.\n\nThe fourth is a kernel update for the main host. That means a restart and a few minutes of downtime for everything on it. Want me to book it for Sunday at 3am?" },
+          { "match": ["yes", "ok", "sure", "go ahead", "do it"], "text": "Booked for Sunday at 3am. I'll take a backup first, check every service comes back, and tell you in the morning how it went." },
+          { "match": ["status", "health", "how", "down", "up"], "text": "Everything's up. Twelve services healthy and one warning: the media server's disk is at 81% and growing about 2% a week. I'll raise it again at 90%." }
+        ],
+        "fallback": "I can tell you about backups, updates, disks or anything that's gone down. In this preview I'm a demo, so my answers are scripted."
+      }
+    },
+    {
+      "id": "lumen",
+      "name": "Lumen",
+      "role": "Lighting",
+      "color": "#f4b400",
+      "intro": "I run the lights. I have opinions about colour temperature and I'm not sorry.",
+      "voice": { "rate": 1.08, "pitch": 1.15, "prefer": ["Samantha", "Google UK English Female"] },
+      "adapter": {
+        "type": "demo",
+        "replies": [
+          { "match": ["evening", "dim", "bed", "night", "sleep"], "text": "From 9pm the living room drops to 2700K, then 2200K at half ten. The hallway goes to 10% so nobody gets blinded on the way to bed.\n\nI left the kitchen bright, because someone is usually still cooking." },
+          { "match": ["colour", "color", "rgb", "party", "purple"], "text": "I can do colour. I'd rather do it in one corner, on one lamp, low.\n\nA whole room in saturated purple looks like a phone shop." },
+          { "match": ["morning", "wake", "alarm"], "text": "Weekday mornings start at 6:40 with the bedroom at 5%, rising over twenty minutes. At weekends I leave everything alone until you move." }
+        ],
+        "fallback": "Ask me about scenes, schedules or why the hallway is the colour it is. I'm a demo in this preview."
+      }
+    },
+    {
+      "id": "scout",
+      "name": "Scout",
+      "role": "Research",
+      "color": "#e2412b",
+      "intro": "I read so you don't have to, and I always tell you where I read it.",
+      "voice": { "rate": 1.0, "pitch": 1.0, "prefer": ["Karen", "Google US English"] },
+      "adapter": {
+        "type": "demo",
+        "replies": [
+          { "match": ["agent", "framework", "adk", "sdk"], "text": "Three worth your time: Google's ADK if your agents will live on Google Cloud, the Claude Agent SDK if they need to use tools on a real computer, and LangGraph if you want every step drawn as a graph.\n\nI'd start with whichever runs where the rest of your things already live." },
+          { "match": ["news", "today", "read", "feed"], "text": "Nothing urgent today. I saved two long reads for the weekend, both about home energy pricing, and skipped eleven that said the same thing as each other." }
+        ],
+        "fallback": "Give me a question and I'll come back with sources. In this preview my answers are scripted."
+      }
+    },
+    {
+      "id": "memo",
+      "name": "Memo",
+      "role": "Generalist with memory",
+      "color": "#18181b",
+      "intro": "I'm a generalist with a long memory. I'll remember what we talked about last time.",
+      "voice": { "rate": 0.98, "pitch": 1.0, "prefer": ["Moira", "Google UK English Female"] },
+      "adapter": {
+        "type": "mcp",
+        "url": "https://assistant.example.com/mcp",
+        "tool": "chat",
+        "messageArg": "input",
+        "threadArg": "thread_id",
+        "args": { "user_id": "default" },
+        "authSecret": "MEMO_TOKEN"
+      }
+    }
+  ],
+  "stories": [
+    { "agent": "atlas", "minutesAgo": 38, "headline": "Backups ran on six of seven machines. The seventh is fixed.", "dek": "The photo server missed three nights after its disk filled with old snapshots. Atlas cleared space, re-ran the job and confirmed the offsite copy." },
+    { "agent": "lumen", "minutesAgo": 140, "headline": "Evenings now dim themselves from 9pm", "dek": "Living room scenes warm in two steps toward bedtime. The kitchen stays bright because someone is usually still cooking." },
+    { "agent": "scout", "minutesAgo": 300, "headline": "Three agent frameworks worth a look this month", "dek": "Scout read the release notes so you can skip them, with a one-line verdict on each." },
+    { "agent": "atlas", "minutesAgo": 720, "headline": "Four updates waiting, and one needs a restart", "dek": "Three install tonight. The host kernel update takes everything down for a few minutes, so Atlas is asking for a Sunday slot." }
+  ]
+}

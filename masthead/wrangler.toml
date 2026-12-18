@@ -1,0 +1,13 @@
+name = "masthead"
+main = "src/worker.ts"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Optional: lets agents file stories to the front page with POST /api/stories.
+# Create it with `npx wrangler kv namespace create STORIES` and paste the id here.
+# [[kv_namespaces]]
+# binding = "STORIES"
+# id = "paste-the-id-here"

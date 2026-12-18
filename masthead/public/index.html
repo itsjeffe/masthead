@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masthead</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700;6..72,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product with a printed soul: calm, confident, a little witty
+   IDEA a daily newspaper whose reporters are your agents; tapping a byline opens an interview with them
+   PICTURE each agent's colour field with a giant serif initial, the lead story's field takes the first screen's left half
+   COLOUR pure white ground, black ink, each agent's own colour as flat full fields; night is near black with the same fields
+   TYPE Newsreader for mastheads and headlines, Inter for the working parts
+   LAYOUT laptop: masthead across, lead story with colour field, three ruled columns, staff list; phone: masthead, lead field, stacked stories */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0f12);--ink:light-dark(#111111,#f1f1ee);--soft:light-dark(#55575c,#a9abb0);--rule:light-dark(#111111,#e9e9e4);--hair:light-dark(#dcdcd8,#2a2c31);--tint:light-dark(#f4f4f1,#17181c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+a{color:inherit}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,textarea{font:inherit;color:inherit}
+.serif{font-family:Newsreader,Georgia,serif}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:transparent;border-radius:999px;cursor:pointer;font-weight:600;font-size:15px;text-decoration:none}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,.icon:focus-visible,textarea:focus-visible,.card:focus-visible{outline:3px solid #1f3fd1;outline-offset:2px}
+.btn.quiet{border-color:var(--hair)}
+.icon{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--hair);background:transparent;display:grid;place-items:center;cursor:pointer;flex:none}
+.icon:hover{border-color:var(--ink)}
+.icon[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.icon svg{width:20px;height:20px}
+.mast{border-bottom:4px double var(--rule);padding-block:18px 10px}
+.mast-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:10px;font-size:14px;color:var(--soft)}
+.mast h1{font-family:Newsreader,Georgia,serif;font-weight:800;font-size:clamp(56px,11vw,132px);line-height:.95;letter-spacing:-.035em;margin:14px 0 6px;text-align:center}
+.mast p{margin:0 0 6px;text-align:center;font-size:15px;color:var(--soft)}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);padding-block:28px;border-bottom:1px solid var(--rule)}
+.field{position:relative;overflow:hidden;min-height:340px;border-radius:2px;display:flex;align-items:flex-end;padding:22px;cursor:pointer}
+.field .glyph{position:absolute;right:-.06em;top:-.2em;font-family:Newsreader,Georgia,serif;font-weight:800;font-size:clamp(260px,34vw,460px);line-height:1;letter-spacing:-.05em;pointer-events:none}
+.field .tag{position:relative;font-weight:600;font-size:15px}
+.kicker{font-size:14px;font-weight:600;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.lead h2{font-family:Newsreader,Georgia,serif;font-weight:700;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.lead .dek{font-size:18px;line-height:1.5;margin:0 0 18px;max-width:34em}
+.when{font-size:14px;color:var(--soft);margin:0 0 18px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.card{padding:22px clamp(14px,2vw,26px);border-left:1px solid var(--hair);cursor:pointer;display:flex;flex-direction:column}
+.card:first-child{border-left:0;padding-left:0}
+.card:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.card h3{font-family:Newsreader,Georgia,serif;font-weight:700;font-size:26px;line-height:1.1;letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}
+.card p{margin:0 0 12px;font-size:16px}
+.card .when{margin-top:auto;margin-bottom:0}
+.staff{padding-block:26px 10px}
+.staff h4,.side h4{font-family:Newsreader,Georgia,serif;font-size:26px;margin:0 0 12px;font-weight:700}
+.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 28px}
+.row{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--hair)}
+.chip{width:44px;height:44px;border-radius:2px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent);display:grid;place-items:center;font-family:Newsreader,Georgia,serif;font-weight:800;font-size:28px;flex:none}
+.row .who{flex:1}
+.row b{display:block;font-size:16px}
+.row span{font-size:14px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft);padding-block:18px 40px}
+/* conversation */
+#talk{min-height:100%;display:flex;flex-direction:column}
+.band{padding-block:18px 26px}
+.band .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.band .bar .btn{border-color:currentColor;color:inherit}
+.band .bar .btn:hover{background:color-mix(in srgb,currentColor 16%,transparent);color:inherit}
+.band h2{font-family:Newsreader,Georgia,serif;font-weight:800;font-size:clamp(52px,9vw,104px);line-height:.95;letter-spacing:-.035em;margin:22px 0 6px}
+.band .role{font-size:17px;margin:0;font-weight:500}
+.tools{display:flex;gap:8px;align-items:center}
+.band .icon{border-color:currentColor;color:inherit}
+.band .icon:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.band .icon[aria-pressed=true]{background:color-mix(in srgb,currentColor 26%,transparent);color:inherit;border-color:currentColor}
+.page{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding-block:28px 24px}
+.story{max-width:680px}
+.stand{font-family:Newsreader,Georgia,serif;font-size:24px;line-height:1.35;margin:0 0 26px;padding-bottom:22px;border-bottom:1px solid var(--hair)}
+.turn{margin:0 0 20px;font-size:17px;line-height:1.6}
+.turn p{margin:0 0 12px}
+.turn ul{margin:0 0 12px;padding-left:1.2em}
+.turn .by{font-weight:700;margin-right:6px}
+.turn.you{color:var(--soft)}
+.turn.you .by{color:var(--ink)}
+.turn.sys{font-size:15px;border-left:3px solid var(--hair);padding-left:12px;color:var(--soft)}
+.writing{font-size:15px;color:var(--soft);font-style:italic}
+.side{font-size:15px;color:var(--soft)}
+.side .row{color:var(--ink)}
+.compose{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--rule);padding-block:12px calc(12px + env(safe-area-inset-bottom,0px))}
+.compose form{display:flex;gap:10px;align-items:flex-end;max-width:calc(680px + 0px)}
+.compose textarea{flex:1;resize:none;min-height:48px;max-height:180px;border:1.5px solid var(--hair);border-radius:24px;padding:12px 18px;background:var(--tint);font-size:16px;line-height:1.4}
+.compose .send{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.compose .hint{font-size:13px;color:var(--soft);margin:6px 0 0;min-height:1em}
+@media(max-width:600px){#edition{display:none}}
+@media(max-width:900px){.page{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}.field{min-height:260px}.cols{grid-template-columns:minmax(0,1fr)}.card,.card:first-child{border-left:0;padding-inline:0;border-top:1px solid var(--hair)}.card:first-child{border-top:0}}
+@media(prefers-reduced-motion:no-preference){.turn.new{animation:rise .35s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div id="front">
+  <header class="mast wrap">
+    <div class="mast-top">
+      <span id="date"></span>
+      <span id="edition"></span>
+      <button class="icon" id="theme" aria-label="Switch light or dark" title="Light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
+    </div>
+    <h1 id="appname">Masthead</h1>
+    <p id="tagline"></p>
+  </header>
+  <main class="wrap">
+    <section class="lead" id="lead"></section>
+    <section class="cols" id="cols"></section>
+    <section class="staff">
+      <h4>On staff</h4>
+      <div class="roster" id="roster"></div>
+    </section>
+    <p class="note" id="modeNote"></p>
+  </main>
+</div>
+
+<div id="talk" hidden>
+  <header class="band" id="band">
+    <div class="wrap">
+      <div class="bar">
+        <a class="btn" href="#front"><span>Front page</span></a>
+        <div class="tools">
+          <button class="icon" id="speak" aria-pressed="false" aria-label="Read replies aloud" title="Read replies aloud"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+          <button class="icon" id="reset" aria-label="Start a new conversation" title="New conversation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
+        </div>
+      </div>
+      <h2 id="tName"></h2>
+      <p class="role" id="tRole"></p>
+    </div>
+  </header>
+  <div class="wrap page">
+    <article class="story" id="story" aria-live="polite"></article>
+    <aside class="side">
+      <h4>Also on staff</h4>
+      <div id="others"></div>
+    </aside>
+  </div>
+  <div class="compose">
+    <div class="wrap">
+      <form id="form">
+        <button type="button" class="icon" id="mic" aria-label="Speak your message" title="Speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+        <textarea id="msg" rows="1" placeholder="Ask something" aria-label="Message"></textarea>
+        <button class="icon send" id="send" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <p class="hint" id="hint"></p>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="seed">{"app":{"name":"Masthead","tagline":"Your agents, in print. Pick one and start talking.","userId":"default"},"stories":[{"agent":"atlas","minutesAgo":38,"headline":"Backups ran on six of seven machines. The seventh is fixed.","dek":"The photo server missed three nights after its disk filled with old snapshots. Atlas cleared space, re-ran the job and confirmed the offsite copy."},{"agent":"lumen","minutesAgo":140,"headline":"Evenings now dim themselves from 9pm","dek":"Living room scenes warm in two steps toward bedtime. The kitchen stays bright because someone is usually still cooking."},{"agent":"scout","minutesAgo":300,"headline":"Three agent frameworks worth a look this month","dek":"Scout read the release notes so you can skip them, with a one-line verdict on each."},{"agent":"atlas","minutesAgo":720,"headline":"Four updates waiting, and one needs a restart","dek":"Three install tonight. The host kernel update takes everything down for a few minutes, so Atlas is asking for a Sunday slot."}],"agents":[{"id":"atlas","name":"Atlas","role":"Infrastructure","color":"#1f3fd1","intro":"I look after the servers, backups and networks. I fix what I can on my own and come to you for anything I can't undo.","voice":{"rate":1,"pitch":0.85,"prefer":["Daniel","Google UK English Male"]},"adapter":{"type":"demo","replies":[{"match":["backup","snapshot","restore"],"text":"Six of seven machines backed up overnight. The photo server missed three nights because its disk filled with old snapshots. I cleared the oldest ones, re-ran the job and checked the copy reached offsite storage.\n\nNothing for you to do."},{"match":["update","upgrade","patch","restart"],"text":"Four updates are waiting. Three are routine and I'll install them tonight.\n\nThe fourth is a kernel update for the main host. That means a restart and a few minutes of downtime for everything on it. Want me to book it for Sunday at 3am?"},{"match":["yes","ok","sure","go ahead","do it"],"text":"Booked for Sunday at 3am. I'll take a backup first, check every service comes back, and tell you in the morning how it went."},{"match":["status","health","how","down","up"],"text":"Everything's up. Twelve services healthy and one warning: the media server's disk is at 81% and growing about 2% a week. I'll raise it again at 90%."}],"fallback":"I can tell you about backups, updates, disks or anything that's gone down. In this preview I'm a demo, so my answers are scripted."}},{"id":"lumen","name":"Lumen","role":"Lighting","color":"#f4b400","intro":"I run the lights. I have opinions about colour temperature and I'm not sorry.","voice":{"rate":1.08,"pitch":1.15,"prefer":["Samantha","Google UK English Female"]},"adapter":{"type":"demo","replies":[{"match":["evening","dim","bed","night","sleep"],"text":"From 9pm the living room drops to 2700K, then 2200K at half ten. The hallway goes to 10% so nobody gets blinded on the way to bed.\n\nI left the kitchen bright, because someone is usually still cooking."},{"match":["colour","color","rgb","party","purple"],"text":"I can do colour. I'd rather do it in one corner, on one lamp, low.\n\nA whole room in saturated purple looks like a phone shop."},{"match":["morning","wake","alarm"],"text":"Weekday mornings start at 6:40 with the bedroom at 5%, rising over twenty minutes. At weekends I leave everything alone until you move."}],"fallback":"Ask me about scenes, schedules or why the hallway is the colour it is. I'm a demo in this preview."}},{"id":"scout","name":"Scout","role":"Research","color":"#e2412b","intro":"I read so you don't have to, and I always tell you where I read it.","voice":{"rate":1,"pitch":1,"prefer":["Karen","Google US English"]},"adapter":{"type":"demo","replies":[{"match":["agent","framework","adk","sdk"],"text":"Three worth your time: Google's ADK if your agents will live on Google Cloud, the Claude Agent SDK if they need to use tools on a real computer, and LangGraph if you want every step drawn as a graph.\n\nI'd start with whichever runs where the rest of your things already live."},{"match":["news","today","read","feed"],"text":"Nothing urgent today. I saved two long reads for the weekend, both about home energy pricing, and skipped eleven that said the same thing as each other."}],"fallback":"Give me a question and I'll come back with sources. In this preview my answers are scripted."}},{"id":"memo","name":"Memo","role":"Generalist with memory","color":"#18181b","intro":"I'm a generalist with a long memory. I'll remember what we talked about last time.","voice":{"rate":0.98,"pitch":1,"prefer":["Moira","Google UK English Female"]},"adapter":{"type":"mcp"}}]}</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d){ try { const v = localStorage.getItem('masthead:' + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v){ try { localStorage.setItem('masthead:' + k, JSON.stringify(v)); } catch {} }
+};
+const words = ['No','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten'];
+const count = n => n <= 10 ? words[n] : String(n);
+
+let cfg = JSON.parse($('#seed').textContent || '{}');
+let live = false;
+let stories = [];
+let current = null;
+let busy = false;
+const threads = store.get('threads', {});
+
+function inkOn(hex){
+  const h = (hex || '#000').replace('#','');
+  const [r,g,b] = [0,2,4].map(i => parseInt(h.slice(i,i+2),16) / 255).map(c => c <= .03928 ? c/12.92 : ((c+.055)/1.055) ** 2.4);
+  return (0.2126*r + 0.7152*g + 0.0722*b) > 0.4 ? '#111111' : '#ffffff';
+}
+const agent = id => cfg.agents.find(a => a.id === id);
+const kind = a => a.adapter?.type || 'demo';
+function status(a, short){
+  if (kind(a) === 'demo') return short ? 'Demo' : 'Demo agent, scripted replies';
+  if (live) return short ? 'Live' : 'Connected through your Worker';
+  return short ? 'Not connected yet' : 'Not connected in this preview';
+}
+function ago(s){
+  const mins = s.at ? Math.max(0, Math.round((Date.now() - Date.parse(s.at)) / 60000)) : (s.minutesAgo || 0);
+  if (mins < 1) return 'Just now';
+  if (mins < 60) return mins + (mins === 1 ? ' minute ago' : ' minutes ago');
+  const h = Math.round(mins / 60);
+  if (h < 24) return h + (h === 1 ? ' hour ago' : ' hours ago');
+  const d = Math.round(h / 24);
+  return d + (d === 1 ? ' day ago' : ' days ago');
+}
+const age = s => s.at ? Date.now() - Date.parse(s.at) : (s.minutesAgo || 0) * 60000;
+
+function chip(a){ return `<span class="chip" style="background:${esc(a.color)};color:${inkOn(a.color)}">${esc(a.name[0])}</span>`; }
+
+function renderFront(){
+  const now = new Date();
+  $('#appname').textContent = cfg.app?.name || 'Masthead';
+  document.title = cfg.app?.name || 'Masthead';
+  $('#tagline').textContent = cfg.app?.tagline || '';
+  $('#date').textContent = now.toLocaleDateString(undefined, {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  const hr = now.getHours();
+  $('#edition').textContent = hr < 12 ? 'Morning edition' : hr < 18 ? 'Afternoon edition' : 'Evening edition';
+
+  const list = stories.filter(s => agent(s.agent)).sort((x,y) => age(x) - age(y));
+  const [top, ...rest] = list;
+  if (top){
+    const a = agent(top.agent), ink = inkOn(a.color);
+    $('#lead').innerHTML = `
+      <div class="field" data-go="${esc(a.id)}" style="background:${esc(a.color)};color:${ink}" role="link" tabindex="0" aria-label="Talk to ${esc(a.name)}">
+        <span class="glyph" aria-hidden="true">${esc(a.name[0])}</span>
+        <span class="tag">${esc(a.name)}, ${esc(a.role.toLowerCase())}</span>
+      </div>
+      <div>
+        <p class="kicker"><span class="dot" style="background:${esc(a.color)}"></span>From ${esc(a.name)}</p>
+        <h2>${esc(top.headline)}</h2>
+        <p class="dek">${esc(top.dek)}</p>
+        <p class="when">${ago(top)}</p>
+        <a class="btn" href="#talk-${esc(a.id)}">Talk to ${esc(a.name)}</a>
+      </div>`;
+  } else {
+    $('#lead').innerHTML = `<div><h2>No stories filed yet</h2><p class="dek">When your agents post to the feed, their stories land here. You can still talk to any of them below.</p></div>`;
+  }
+  $('#cols').innerHTML = rest.slice(0, 3).map(s => {
+    const a = agent(s.agent);
+    return `<div class="card" data-go="${esc(a.id)}" role="link" tabindex="0">
+      <p class="kicker"><span class="dot" style="background:${esc(a.color)}"></span>${esc(a.name)}, ${esc(a.role.toLowerCase())}</p>
+      <h3>${esc(s.headline)}</h3><p>${esc(s.dek)}</p><p class="when">${ago(s)}</p></div>`;
+  }).join('');
+  $('#cols').hidden = rest.length === 0;
+  $('#roster').innerHTML = cfg.agents.map(a => `
+    <div class="row">${chip(a)}<div class="who"><b>${esc(a.name)}</b><span>${esc(a.role)}. ${esc(status(a, true))}</span></div>
+    <a class="btn quiet" href="#talk-${esc(a.id)}">Talk</a></div>`).join('');
+  const demos = cfg.agents.filter(a => kind(a) === 'demo').length;
+  $('#modeNote').textContent = live
+    ? `${count(cfg.agents.length)} agents on staff, ${demos} of them demos. Stories come from your feed.`
+    : `Preview with sample stories. ${count(demos)} demo agents reply from a script; the rest connect once the app is deployed with agents.config.json.`;
+}
+
+function paras(text){
+  const blocks = String(text).trim().split(/\n{2,}/);
+  return blocks.map(b => {
+    const lines = b.split('\n');
+    if (lines.every(l => /^\s*[-*]\s+/.test(l))) return '<ul>' + lines.map(l => '<li>' + esc(l.replace(/^\s*[-*]\s+/, '')) + '</li>').join('') + '</ul>';
+    return '<p>' + esc(b).replace(/\n/g, '<br>') + '</p>';
+  }).join('');
+}
+function turnHTML(t, a, fresh){
+  const cls = 'turn ' + t.who + (fresh ? ' new' : '');
+  if (t.who === 'sys') return `<div class="${cls}">${paras(t.text)}</div>`;
+  const name = t.who === 'you' ? 'You' : esc(a.name);
+  const body = paras(t.text);
+  const lead = `<span class="by">${name}</span>`;
+  return `<div class="${cls}">${body.startsWith('<p>') ? '<p>' + lead + body.slice(3) : '<p>' + lead + '</p>' + body}</div>`;
+}
+function thread(id){
+  if (!threads[id]) threads[id] = { id: id + '-' + Math.random().toString(36).slice(2, 10), turns: [] };
+  return threads[id];
+}
+function renderTalk(id){
+  const a = agent(id);
+  if (!a) { location.hash = '#front'; return; }
+  current = a;
+  const ink = inkOn(a.color);
+  const band = $('#band');
+  band.style.background = a.color; band.style.color = ink;
+  $('#tName').textContent = a.name;
+  $('#tRole').textContent = a.role + '. ' + status(a);
+  document.title = a.name + ' · ' + (cfg.app?.name || 'Masthead');
+  const th = thread(id);
+  $('#story').innerHTML = `<p class="stand">${esc(a.intro || '')}</p>` + th.turns.map(t => turnHTML(t, a)).join('');
+  $('#others').innerHTML = cfg.agents.filter(o => o.id !== id).map(o =>
+    `<div class="row">${chip(o)}<div class="who"><b>${esc(o.name)}</b><span>${esc(o.role)}</span></div><a class="btn quiet" href="#talk-${esc(o.id)}">Talk</a></div>`).join('');
+  $('#msg').placeholder = 'Ask ' + a.name + ' something';
+  $('#hint').textContent = '';
+  setTimeout(() => $('#msg').focus({preventScroll:true}), 50);
+}
+
+function demoReply(a, text){
+  const t = text.toLowerCase();
+  const hit = (a.adapter.replies || []).find(r => r.match.some(m => new RegExp('\\b' + m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b').test(t)));
+  return new Promise(res => setTimeout(() => res(hit ? hit.text : a.adapter.fallback || 'This is a demo agent.'), 650 + Math.random() * 700));
+}
+async function ask(a, text, th){
+  if (kind(a) === 'demo') return { text: await demoReply(a, text) };
+  if (!live) throw new Error(`${a.name} isn't connected in this preview. Deploy the app with its address in agents.config.json and this conversation goes through.`);
+  const r = await fetch(`/api/agents/${encodeURIComponent(a.id)}/chat`, {
+    method: 'POST', headers: {'content-type':'application/json'},
+    body: JSON.stringify({ message: text, threadId: th.id })
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || `${a.name} didn't answer (${r.status}).`);
+  return data;
+}
+
+function pickVoice(a){
+  const vs = speechSynthesis.getVoices();
+  for (const p of a.voice?.prefer || []) { const v = vs.find(x => x.name.includes(p)); if (v) return v; }
+  return vs.find(v => v.lang?.startsWith('en')) || null;
+}
+function say(a, text){
+  if (!speaking || !('speechSynthesis' in window)) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = a.voice?.rate || 1; u.pitch = a.voice?.pitch || 1;
+    const v = pickVoice(a); if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch {}
+}
+
+async function send(text){
+  text = text.trim();
+  if (!text || busy || !current) return;
+  const a = current, th = thread(a.id), story = $('#story');
+  busy = true;
+  th.turns.push({ who: 'you', text });
+  story.insertAdjacentHTML('beforeend', turnHTML({ who: 'you', text }, a, true));
+  story.insertAdjacentHTML('beforeend', `<p class="writing" id="writing">${esc(a.name)} is writing</p>`);
+  $('#msg').value = ''; grow();
+  $('#writing').scrollIntoView({ block: 'end', behavior: 'smooth' });
+  let t;
+  try {
+    const out = await ask(a, text, th);
+    if (out.threadId) th.id = out.threadId;
+    t = { who: 'agent', text: out.text || '(No reply text came back.)' };
+    say(a, t.text);
+  } catch (e) {
+    t = { who: 'sys', text: e.message };
+  }
+  $('#writing')?.remove();
+  th.turns.push(t);
+  store.set('threads', threads);
+  if (current === a) story.insertAdjacentHTML('beforeend', turnHTML(t, a, true));
+  story.lastElementChild?.scrollIntoView({ block: 'end', behavior: 'smooth' });
+  busy = false;
+}
+
+function grow(){ const m = $('#msg'); m.style.height = 'auto'; m.style.height = Math.min(m.scrollHeight, 180) + 'px'; }
+
+let speaking = store.get('speak', false);
+$('#speak').setAttribute('aria-pressed', String(speaking));
+$('#speak').addEventListener('click', () => {
+  speaking = !speaking; store.set('speak', speaking);
+  $('#speak').setAttribute('aria-pressed', String(speaking));
+  if (!speaking && 'speechSynthesis' in window) speechSynthesis.cancel();
+  $('#hint').textContent = speaking ? `${current?.name || 'Replies'} will read replies aloud.` : '';
+});
+$('#reset').addEventListener('click', () => {
+  if (!current) return;
+  delete threads[current.id]; store.set('threads', threads);
+  renderTalk(current.id);
+  $('#hint').textContent = 'New conversation started.';
+});
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+$('#mic').addEventListener('click', () => {
+  if (!SR) { $('#hint').textContent = 'This browser has no speech input. Chrome and Safari do.'; return; }
+  if (rec) { rec.stop(); return; }
+  try {
+    rec = new SR(); rec.lang = navigator.language || 'en-GB'; rec.interimResults = true;
+    $('#mic').setAttribute('aria-pressed', 'true'); $('#hint').textContent = 'Listening';
+    rec.onresult = e => { $('#msg').value = Array.from(e.results).map(r => r[0].transcript).join(''); grow(); };
+    rec.onerror = e => { $('#hint').textContent = e.error === 'not-allowed' ? 'Microphone blocked here. It works in the deployed app once you allow it.' : 'Speech input stopped: ' + e.error; };
+    rec.onend = () => { $('#mic').setAttribute('aria-pressed', 'false'); rec = null; if ($('#hint').textContent === 'Listening') $('#hint').textContent = ''; send($('#msg').value); };
+    rec.start();
+  } catch { rec = null; $('#mic').setAttribute('aria-pressed', 'false'); $('#hint').textContent = 'Microphone blocked here. It works in the deployed app once you allow it.'; }
+});
+
+$('#form').addEventListener('submit', e => { e.preventDefault(); send($('#msg').value); });
+$('#msg').addEventListener('input', grow);
+$('#msg').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send($('#msg').value); } });
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-go]');
+  if (el && !e.target.closest('a')) location.hash = '#talk-' + el.dataset.go;
+});
+document.addEventListener('keydown', e => {
+  const el = e.target.closest?.('[data-go]');
+  if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); location.hash = '#talk-' + el.dataset.go; }
+});
+
+const themes = ['', 'light', 'dark'];
+let theme = store.get('theme', '');
+if (theme) document.documentElement.dataset.theme = theme;
+$('#theme').addEventListener('click', () => {
+  theme = themes[(themes.indexOf(theme) + 1) % 3]; store.set('theme', theme);
+  if (theme) document.documentElement.dataset.theme = theme; else delete document.documentElement.dataset.theme;
+  $('#theme').title = theme ? 'Theme: ' + theme : 'Theme: follows your system';
+});
+
+function route(){
+  const h = location.hash.slice(1);
+  const m = h.match(/^talk-([a-z0-9-]+)$/i);
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (m && agent(m[1])) { $('#front').hidden = true; $('#talk').hidden = false; renderTalk(m[1]); window.scrollTo(0, 0); }
+  else { current = null; $('#talk').hidden = true; $('#front').hidden = false; renderFront(); }
+}
+window.addEventListener('hashchange', route);
+
+async function boot(){
+  stories = cfg.stories || [];
+  route();
+  try {
+    const r = await fetch('/api/config', { headers: { accept: 'application/json' } });
+    if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) return;
+    cfg = await r.json(); live = true;
+    const s = await fetch('/api/stories').then(x => x.ok ? x.json() : null).catch(() => null);
+    stories = s?.stories?.length ? s.stories : (cfg.stories || []);
+    route();
+  } catch {}
+}
+boot();
+}
+</script>
+</body>
+</html>
